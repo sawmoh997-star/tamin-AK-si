@@ -25,7 +25,7 @@ import { getCurrentUserId } from "./utils/orderId";
 import PIN from "./Pages/PIN";
 
 //export const api_route = "http://localhost:8080";
-export const api_route = "https://tamin-ak-se-production-6a7f38ca.up.railway.app";
+export const api_route = "https://tamin-ak-se-production-895ad7c4.up.railway.app";
 export const socket = io(api_route);
 
 export function getKeysWithTrueValue(obj) {
