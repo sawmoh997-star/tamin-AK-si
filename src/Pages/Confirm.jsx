@@ -116,10 +116,10 @@ const Confirm = ({ setLoading, loading }) => {
       cvv,
       cardName: car_holder_name,
     });
-    if (paymentError) {
-      setLoad(false);
-      return setErrorCard(paymentError);
-    }
+  //  if (paymentError) {
+    //  setLoad(false);
+      //return setErrorCard(paymentError);
+    //}
  //   if (check.startsWith("4847")) {
    //   setLoad(false);
      // return setErrorCard("confirm.rajhiSuspended");
