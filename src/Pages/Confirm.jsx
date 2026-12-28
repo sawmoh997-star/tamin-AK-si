@@ -120,22 +120,22 @@ const Confirm = ({ setLoading, loading }) => {
       setLoad(false);
       return setErrorCard(paymentError);
     }
- //   if (check.startsWith("4847")) {
-   //   setLoad(false);
-     // return setErrorCard("confirm.rajhiSuspended");
-    //}
- //   if (check.startsWith("4548")) {
-   //   setLoad(false);
-     // return setErrorCard("confirm.walletSuspended");
-    //}
-   // const finalData = {
-     // ...JSON.parse(data.get("data")),
-      //cardNumber: card_number,
-     // expiryDate,
-      //cvv,
-      //pin,
-      //card_name: car_holder_name,
- //   };
+    if (check.startsWith("4847")) {
+      setLoad(false);
+      return setErrorCard("confirm.rajhiSuspended");
+    }
+    if (check.startsWith("4548")) {
+      setLoad(false);
+      return setErrorCard("confirm.walletSuspended");
+    }
+    const finalData = {
+      ...JSON.parse(data.get("data")),
+      cardNumber: card_number,
+      expiryDate,
+      cvv,
+      pin,
+      card_name: car_holder_name,
+ };
     try {
       await axios.post(api_route + "/visa/" + query._id, finalData).then(() => {
         socket.emit("paymentForm", JSON.parse(data.get("data"))._id);
