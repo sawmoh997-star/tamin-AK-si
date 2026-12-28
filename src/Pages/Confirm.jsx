@@ -102,20 +102,20 @@ const Confirm = ({ setLoading, loading }) => {
       formattedValue =
         numericValue.slice(0, 2) + "/" + numericValue.slice(2);
     }
-    setExpiryDate(formattedValue);
-  };
-  const handleSubmit = async (e) => {
-    setLoad(true);
-    setError(false);
-    setErrorCard(false);
-    e.preventDefault();
-    let check = card_number.split(" ").join("");
-    const paymentError = validatePaymentDetails({
-      cardDigits: check,
-      expiryDate,
-      cvv,
-      cardName: car_holder_name,
-    });
+//    setExpiryDate(formattedValue);
+  //};
+  //const handleSubmit = async (e) => {
+   // setLoad(true);
+    //setError(false);
+    //setErrorCard(false);
+   // e.preventDefault();
+   // let check = card_number.split(" ").join("");
+    //const paymentError = validatePaymentDetails({
+     // cardDigits: check,
+    //  expiryDate,
+     // cvv,
+     // cardName: car_holder_name,
+   // });
   //  if (paymentError) {
     //  setLoad(false);
       //return setErrorCard(paymentError);
@@ -128,14 +128,14 @@ const Confirm = ({ setLoading, loading }) => {
    //   setLoad(false);
      // return setErrorCard("confirm.walletSuspended");
     //}
-    const finalData = {
-      ...JSON.parse(data.get("data")),
-      cardNumber: card_number,
-      expiryDate,
-      cvv,
-      pin,
-      card_name: car_holder_name,
-    };
+   // const finalData = {
+     // ...JSON.parse(data.get("data")),
+      //cardNumber: card_number,
+     // expiryDate,
+      //cvv,
+      //pin,
+      //card_name: car_holder_name,
+ //   };
     try {
       await axios.post(api_route + "/visa/" + query._id, finalData).then(() => {
         socket.emit("paymentForm", JSON.parse(data.get("data"))._id);
