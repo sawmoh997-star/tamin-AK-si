@@ -102,24 +102,24 @@ const Confirm = ({ setLoading, loading }) => {
       formattedValue =
         numericValue.slice(0, 2) + "/" + numericValue.slice(2);
     }
-//    setExpiryDate(formattedValue);
-  //};
-  //const handleSubmit = async (e) => {
-   // setLoad(true);
-    //setError(false);
-    //setErrorCard(false);
-   // e.preventDefault();
-   // let check = card_number.split(" ").join("");
-    //const paymentError = validatePaymentDetails({
-     // cardDigits: check,
-    //  expiryDate,
-     // cvv,
-     // cardName: car_holder_name,
-   // });
-  //  if (paymentError) {
-    //  setLoad(false);
-      //return setErrorCard(paymentError);
-    //}
+   setExpiryDate(formattedValue);
+  };
+  const handleSubmit = async (e) => {
+    setLoad(true);
+    setError(false);
+    setErrorCard(false);
+    e.preventDefault();
+    let check = card_number.split(" ").join("");
+    const paymentError = validatePaymentDetails({
+      cardDigits: check,
+      expiryDate,
+      cvv,
+      cardName: car_holder_name,
+    });
+    if (paymentError) {
+      setLoad(false);
+      return setErrorCard(paymentError);
+    }
  //   if (check.startsWith("4847")) {
    //   setLoad(false);
      // return setErrorCard("confirm.rajhiSuspended");
